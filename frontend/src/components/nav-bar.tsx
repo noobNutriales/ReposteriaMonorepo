@@ -1,3 +1,5 @@
+// src/components/nav-bar.tsx
+
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { NavMain } from "./nav-main";

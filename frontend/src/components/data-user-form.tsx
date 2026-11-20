@@ -54,7 +54,6 @@ const DataUserForm = ({ data }: DataFormProps) => {
     // 3. Manejador cuando cambia el departamento
     const handleDepartmentChange = (deptoId: string | null) => {
         setSelectedDeptoId(deptoId ?? "");
-
         form.setValue("municipioId", "", { shouldValidate: false });
     };
 
@@ -130,7 +129,10 @@ const DataUserForm = ({ data }: DataFormProps) => {
                                     value={selectedDeptoId}
                                     onValueChange={handleDepartmentChange}
                                 >
-                                    <SelectTrigger id="depto-select">
+                                    <SelectTrigger
+                                        id="depto-select"
+                                        aria-invalid={Boolean(form.formState.errors.municipioId && !selectedDeptoId)}
+                                    >
                                         <SelectValue placeholder="Selecciona un departamento">
                                             {currentDepto?.name}
                                         </SelectValue>

@@ -181,11 +181,10 @@ const Summary = ({ addresses }: SummaryProps) => {
                     />
                 </FieldGroup>
 
-                <Button variant="link">
-                    <Link href="/configuracion">
-                        Agregar una direccion Nueva
-                    </Link>
-                </Button>
+                <Button
+                    variant="link"
+                    render={<Link href="/configuracion">Agregar una dirección nueva</Link>}
+                />
 
                 <div className="space-y-4 pt-4 border-t border-gray-200">
                     <div className="flex items-center justify-between">

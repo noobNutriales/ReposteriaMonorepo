@@ -1,11 +1,23 @@
 import { db } from "@/index";
 import { billboards } from "@/lib/db/schema";
 import BillboardClient from "./components/main-client";
-import { desc, eq } from "drizzle-orm";
+import { desc } from "drizzle-orm";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 const BillboardsPage = async () => {
+
+    const user = await getCurrentUser();
+
+    if (!user) {
+        redirect("/auth/register");
+    }
+
+    if (user.rol !== "ADMIN") {
+        redirect("/auth/login")
+    }
 
 
     const billboardsList = await db

@@ -1,3 +1,4 @@
+// frontend/src/components/ui/product-card.tsx
 'use client'
 
 import { Product } from "@/types";

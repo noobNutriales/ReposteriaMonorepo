@@ -174,12 +174,12 @@ export function SettingsForm({ user }: SettingsFormProps) {
                                 )}
                             />
                         </FieldGroup>
+                        {serverError && <Formerrors message={serverError} />}
+                        {successMessage && <FormSuccess message={successMessage} />}
+                        <Button onClick={form.handleSubmit(onSubmit)} disabled={isPending}>
+                            Actualizar Configuración
+                        </Button>
                     </form>
-                    {serverError && <Formerrors message={serverError} />}
-                    {successMessage && <FormSuccess message={successMessage} />}
-                    <Button onClick={form.handleSubmit(onSubmit)} disabled={isPending}>
-                        Actualizar Configuración
-                    </Button>
                 </div>
             </CardContent>
         </Card>

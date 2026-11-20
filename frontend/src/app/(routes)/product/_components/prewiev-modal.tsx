@@ -1,7 +1,9 @@
+// frontend/src/app/(routes)/product/_components/prewiev-modal.tsx
+
 import usePreviewModal from "@/hooks/use-prewiew-modal";
-import Gallery from "../../../../components/gallery";
+import Gallery from "@/components/gallery";
 import Info from "./info";
-import Modal from "../../../../components/ui/modal";
+import Modal from "@/components/ui/modal";
 
 
 const PreviewModal = () => {

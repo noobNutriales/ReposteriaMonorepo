@@ -1,3 +1,5 @@
+// frontend/src/hooks/use-prewiew-modal.tsxq
+
 import { Product } from '@/types'
 import { create } from 'zustand'
 
