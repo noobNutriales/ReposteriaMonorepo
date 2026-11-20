@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { NavMain } from "./nav.main";
+import { NavMain } from "./nav-main";
 import { CategoryNav } from "./category-nav";
 import NavbarActions from "./nav-actions";
 import getCategories from "@/actions/get-categories";

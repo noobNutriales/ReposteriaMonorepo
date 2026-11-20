@@ -11,7 +11,6 @@ export async function GET(
     props: { params: Promise<{ productid: string }> }
 ) {
     try {
-        console.log("🔥 [DB HIT] Consultando products en PostgreSQL...");
         const { productid } = await props.params;
 
         if (!productid) {

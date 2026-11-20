@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription, CardAction } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Formerrors } from "@/components/forn-erros";
 import { FormSuccess } from "@/components/form-succes";
 import { SettingsSchema, type SettingsSchemaType } from "@/schemas";

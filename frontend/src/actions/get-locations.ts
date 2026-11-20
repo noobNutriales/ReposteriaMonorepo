@@ -6,7 +6,6 @@ const URL = `${baseUrl}/api/v1/addresses/locations`;
 const getLocations = async (): Promise<DepartamentoWithMunicipios[]> => {
     try {
         const response = await fetch(URL, {
-            // Se guarda de forma indefinida en el Data Cache del servidor
             cache: "force-cache",
             next: {
                 tags: ["locations"],

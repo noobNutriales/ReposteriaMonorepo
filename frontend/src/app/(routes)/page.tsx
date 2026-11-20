@@ -1,8 +1,8 @@
-import { SectionWrapper } from "@/components/Section-Wrapper";
+import { SectionWrapper } from "@/components/section-wrapper";
 import { Container } from "@/components/ui/container";
 import NoResult from "@/components/no-result";
 import ProductCard from "@/components/ui/product-card";
-import getLandingData from "@/actions/get-landing-all";
+import getLandingData from "@/actions/get-landing-data";
 import CategoryCard from "@/components/ui/card-categories";
 import Heading from "@/components/heading";
 import { Separator } from "@/components/ui/separator";

@@ -50,7 +50,7 @@ export const Loginform = () => {
             });
 
             if (response.ok) {
-                router.push("/configuracion");
+                router.push("/dashboard/configuracion");
                 router.refresh();
             }
 

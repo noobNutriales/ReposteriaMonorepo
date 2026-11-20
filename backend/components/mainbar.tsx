@@ -11,39 +11,39 @@ export function MainBar({ className, ...props }: React.HTMLAttributes<HTMLElemen
     // RUTAS DE NAVEGACION
     const routes = [
         {
-            href: `/sizes`,
+            href: `/dashboard/sizes`,
             label: "Tamaños",
-            active: pathname === `/sizes`,
+            active: pathname === `/dashboard/sizes`,
         },
 
         {
-            href: `/products`,
+            href: `/dashboard/products`,
             label: "Productos",
-            active: pathname === `/products`,
+            active: pathname === `/dashboard/products`,
         },
 
         {
-            href: `/categories`,
+            href: `/dashboard/categories`,
             label: "Categorias",
-            active: pathname === `/categories`,
+            active: pathname === `/dashboard/categories`,
         },
 
         {
-            href: `/billboards`,
+            href: `/dashboard/billboards`,
             label: "Billboards",
-            active: pathname === `/billboards`,
+            active: pathname === `/dashboard/billboards`,
         },
 
         {
-            href: `/sections`,
+            href: `/dashboard/sections`,
             label: "Secciones",
-            active: pathname === `/sections`,
+            active: pathname === `/dashboard/sections`,
         },
 
         {
-            href: `/orders`,
+            href: `/dashboard/orders`,
             label: "Pedidos",
-            active: pathname === `/orders`,
+            active: pathname === `/dashboard/orders`,
         },
 
 

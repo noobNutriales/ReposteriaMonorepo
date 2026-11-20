@@ -1,0 +1,7 @@
+{
+    "name": "reposteria-monorepo",
+    "private": true,
+    "scripts": {
+        "dev": "npx --yes concurrently -n API,WEB -c cyan,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev -- -p 3001\""
+    }
+}

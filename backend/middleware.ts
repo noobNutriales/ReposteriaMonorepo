@@ -114,7 +114,7 @@ export async function middleware(req: NextRequest) {
     // C. RUTAS SOLO PARA INVITADOS (/login, /register)
     const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
     if (isAuthRoute && payload) {
-        const redirectUrl = payload.rol === "ADMIN" ? "/products" : "/configuracion";
+        const redirectUrl = payload.rol === "ADMIN" ? "/dashboard/products" : "/dashboard/configuracion";
         return NextResponse.redirect(new URL(redirectUrl, req.url));
     }
 

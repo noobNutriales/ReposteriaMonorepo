@@ -12,7 +12,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { LogoutButton } from "@/app/(user)/auth/_components/logout-button"
+import { LogoutButton } from "@/app/(routes)/auth/_components/logout-button"
 import Link from "next/link";
 import { UserIcon, HistoryIcon } from "lucide-react";
 

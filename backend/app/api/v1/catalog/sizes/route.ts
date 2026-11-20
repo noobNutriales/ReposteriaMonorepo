@@ -6,7 +6,6 @@ import { corsHeaders } from "@/lib/cors";
 
 export async function GET() {
     try {
-        console.log("🔥 [DB HIT] Consultando categorías en PostgreSQL...");
         const categoriesList = await db.query.sizes.findMany({
             orderBy: (categories, { desc }) => [desc(categories.createdAt)],
         });
