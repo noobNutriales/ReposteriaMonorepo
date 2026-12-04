@@ -168,7 +168,7 @@ export const CheckoutOrderSchema = z.object({
         .string()
         .trim()
         .min(8, "Ingresa un teléfono válido")
-        .max(15, "El teléfono es demasiado largo")
+        .max(8, "Ingresa un teléfono válido")
         .regex(/^\d+$/, "El teléfono solo debe contener números"),
 });
 

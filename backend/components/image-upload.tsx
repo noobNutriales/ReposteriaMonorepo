@@ -26,9 +26,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
     }, []);
 
     const onUpload = (result: any) => {
-        // Verifica la estructura del evento devuelto por Cloudinary
-        if (result?.info?.secure_url) {
-            onChange(result.info.secure_url);
+        const info = result?.info;
+        if (!info?.secure_url) return;
+        // Acepta solo recurso de tipo image
+        if (info.resource_type === "image") {
+            onChange(info.secure_url);
         }
     };
 
@@ -70,7 +72,14 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                 onSuccess={onUpload}
                 uploadPreset="jknrkaar"
                 options={{
-                    multiple: true, // 🟢 Permite seleccionar varias imágenes juntas
+                    multiple: true,
+                    sources: ["local"],
+                    resourceType: "auto", // Permite multimedia (imagen/video) según formato
+                    clientAllowedFormats: [
+                        // Imágenes
+                        "jpg", "jpeg", "png", "webp", "avif", "gif"
+                    ],
+                    maxFileSize: 10_000_000, // 10 MB por archivo (ajusta según necesites)
                 }}
             >
                 {({ open }) => {

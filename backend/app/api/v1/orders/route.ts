@@ -6,6 +6,7 @@ import { addresses, orders, orderItems, exclusionsDetail, ordersStates, products
 import { db } from "@/index";
 import { eq, and, inArray } from "drizzle-orm";
 import { sendOrderConfirmationEmail } from "@/lib/mail";
+import { CheckoutOrderSchema } from "@/schemas";
 
 // Estructura esperada en el body del POST
 interface CheckoutItemPayload {
@@ -17,6 +18,16 @@ interface CheckoutItemPayload {
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json();
+
+        const validation = CheckoutOrderSchema.safeParse(body);
+        
+                if (!validation.success) {
+                    return NextResponse.json(
+                        { error: "Credenciales inválidas" },
+                        { status: 400 }
+                    );
+                }
+
         const { addressId, phone, items } = body as {
             addressId: string;
             phone: string;

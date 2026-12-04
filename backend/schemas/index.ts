@@ -364,6 +364,18 @@ export const orderStateSchema = z.object({
         .trim(),
 })
 
+// CHECKOUT
+export const CheckoutOrderSchema = z.object({
+    addressId: z.string().min(1, "Selecciona una dirección de entrega"),
+    phone: z
+        .string()
+        .trim()
+        .min(8, "Ingresa un teléfono válido")
+        .max(15, "El teléfono es demasiado largo")
+        .regex(/^\d+$/, "El teléfono solo debe contener números"),
+});
+
+
 
 // ADDRESSES
 export type addressSchemaType = z.infer<typeof addressSchema>
