@@ -166,8 +166,10 @@ export const CheckoutOrderSchema = z.object({
     addressId: z.string().min(1, "Selecciona una dirección de entrega"),
     phone: z
         .string()
-        .min(8, "Ingresa un número de teléfono válido (mínimo 8 dígitos)")
-        .max(20, "El teléfono es demasiado largo"),
+        .trim()
+        .min(8, "Ingresa un teléfono válido")
+        .max(15, "El teléfono es demasiado largo")
+        .regex(/^\d+$/, "El teléfono solo debe contener números"),
 });
 
 export type CheckoutOrderType = z.infer<typeof CheckoutOrderSchema>;
