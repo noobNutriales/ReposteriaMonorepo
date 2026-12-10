@@ -93,7 +93,7 @@ export const Loginform = () => {
                                     aria-invalid={fieldState.invalid}
                                     placeholder="JoDoe@example.com"
                                     type="email"
-                                    autoComplete="off"
+                                    autoComplete="on"
                                 />
                                 {fieldState.invalid && (
                                     <FieldError errors={[fieldState.error]} />

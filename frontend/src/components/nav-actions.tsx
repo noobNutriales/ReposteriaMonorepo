@@ -46,11 +46,11 @@ const NavActions = () => {
             )}
 
             <ButtonX
-                className="flex items-center rounded-full bg-black px-3 sm:px-4 py-1.5 sm:py-2"
+                className="relative flex items-center gap-2 bg-amber-950 hover:bg-amber-600 text-lime-50 px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
                 onClick={() => router.push("/cart")}
             >
                 <ShoppingBag size={18} color="white" />
-                <span className="ml-1.5 text-xs sm:text-sm font-medium text-white">
+                <span className="bg-amber-700 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center transition-transform">
                     {cart.items.length}
                 </span>
             </ButtonX>

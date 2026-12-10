@@ -24,7 +24,7 @@ const Currency = ({ value }: CurrencyProps) => {
     if (!mounted) return null;
 
     return (
-        <div className="font-semibold">
+        <div className="font-semibold text-amber-800">
             {formatCurrency(Number(value))}
         </div>
     )

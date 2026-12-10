@@ -99,8 +99,8 @@ const Summary = ({ addresses }: SummaryProps) => {
     };
 
     return (
-        <div className="bg-gray-50 rounded-lg px-4 py-6 sm:p-6 lg:col-span-5 lg:p-8">
-            <h2 className="text-lg font-medium text-gray-900">Datos de entrega y resumen</h2>
+        <div className="bg-[#F6F2EA] rounded-lg px-4 py-6 sm:p-6 lg:col-span-5 lg:p-8">
+            <h2 className="text-lg font-medium text-amber-900">Datos de entrega y resumen</h2>
 
             <form onSubmit={form.handleSubmit(onCheckout)} className="mt-6 space-y-5">
                 <FieldGroup>
@@ -109,7 +109,7 @@ const Summary = ({ addresses }: SummaryProps) => {
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="checkout-address">
+                                <FieldLabel className="text-amber-800" htmlFor="checkout-address">
                                     Dirección de entrega
                                 </FieldLabel>
 
@@ -164,7 +164,7 @@ const Summary = ({ addresses }: SummaryProps) => {
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="checkout-phone">
+                                <FieldLabel className="text-amber-800" htmlFor="checkout-phone">
                                     Teléfono de contacto
                                 </FieldLabel>
                                 <Input
@@ -183,12 +183,13 @@ const Summary = ({ addresses }: SummaryProps) => {
 
                 <Button
                     variant="link"
+                    className="text-amber-900"
                     render={<Link href="/configuracion">Agregar una dirección nueva</Link>}
                 />
 
                 <div className="space-y-4 pt-4 border-t border-gray-200">
                     <div className="flex items-center justify-between">
-                        <div className="text-base font-medium text-gray-900">
+                        <div className="text-base font-medium text-amber-900">
                             Total del pedido ({items.length}{" "}
                             {items.length === 1 ? "artículo" : "artículos"})
                         </div>
@@ -199,7 +200,7 @@ const Summary = ({ addresses }: SummaryProps) => {
                 <Button
                     type="submit"
                     disabled={items.length === 0 || addresses.length === 0 || isPending}
-                    className="w-full mt-4 cursor-pointer"
+                    className="bg-amber-900 w-full mt-4 cursor-pointer"
                 >
                     {isPending ? "Procesando pedido..." : "Confirmar pedido"}
                 </Button>

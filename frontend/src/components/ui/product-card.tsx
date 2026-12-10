@@ -36,10 +36,10 @@ const ProductCard = ({ data }: ProductCardProps) => {
     return (
         <div
             onClick={handleClick}
-            className="group cursor-pointer border border-gray-200 hover:border-gray-300 p-2 sm:p-3 space-y-2 sm:space-y-3 rounded-xl w-full min-w-0 bg-white flex flex-col justify-between"
+            className=" group cursor-pointer border border-amber-300 hover:border-orange-300 p-2 sm:p-3 space-y-2 sm:space-y-3 rounded-xl w-full min-w-0 bg-white flex flex-col justify-between"
         >
             {/* Imagen más amplia en móvil por el padding compacto (p-2) */}
-            <div className="aspect-square rounded-lg sm:rounded-xl bg-gray-100 relative overflow-hidden w-full">
+            <div className="aspect-square rounded-lg sm:rounded-xl bg-amber-300 relative overflow-hidden w-full">
                 <Image
                     src={data.images?.[0]?.url || "/placeholder.png"}
                     fill
@@ -52,12 +52,12 @@ const ProductCard = ({ data }: ProductCardProps) => {
                 <div className="hidden sm:block opacity-0 group-hover:opacity-100 absolute transition w-full px-6 bottom-5">
                     <div className="flex gap-x-4 justify-center">
                         <IconButtons
-                            className="border-gray-200"
+                            className="border-amber-800"
                             onClick={onPreview}
                             icon={<Expand size={20} className="text-gray-600" />}
                         />
                         <IconButtons
-                            className="border-gray-200"
+                            className="border-amber-800"
                             onClick={addToCart}
                             icon={<ShoppingCart size={20} className="text-gray-600" />}
                         />
@@ -67,10 +67,10 @@ const ProductCard = ({ data }: ProductCardProps) => {
 
             {/* Descripción compacta con puntos suspensivos (...) */}
             <div className="min-w-0">
-                <p className="font-semibold text-xs sm:text-base lg:text-lg truncate">
+                <p className="font-semibold text-xs sm:text-base lg:text-lg truncate text-amber-800">
                     {data.name}
                 </p>
-                <p className="text-[11px] sm:text-sm text-gray-500 truncate">
+                <p className="text-[11px] sm:text-sm text-amber-600 truncate">
                     {data.category?.name}
                 </p>
             </div>

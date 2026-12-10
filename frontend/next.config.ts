@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
         hostname: "external-content.duckduckgo.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**"
+      }
     ],
   },
 };

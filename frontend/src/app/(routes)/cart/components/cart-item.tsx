@@ -21,7 +21,7 @@ const CartItem = ({ data }: CartItemProps) => {
     };
 
     return (
-        <li className="flex py-6 border-b border-gray-200">
+        <li className="flex py-6 border-b border-amber-600/40 bg-[#F6F2EA] rounded-lg">
             <div className="relative flex w-full gap-x-4 sm:gap-x-6">
                 {/* Imagenes */}
                 <div className="relative h-24 w-24 shrink-0 rounded-md overflow-hidden sm:h-48 sm:w-48">
@@ -37,15 +37,13 @@ const CartItem = ({ data }: CartItemProps) => {
                 {/* Detalles del producto */}
                 <div className="flex flex-1 flex-col justify-between pr-8">
                     <div className="space-y-1 grid w-full max-w-sm gap-6">
-                        <p className="text-lg font-semibold text-black pr-6">
+                        <p className="text-lg font-semibold text-amber-800 pr-6">
                             {data.name}
                         </p>
 
-                        <div className="flex items-center text-sm text-gray-500 gap-x-2">
+                        <div className="flex items-center text-sm text-amber-600 gap-x-2">
                             <span>{data.size?.name}</span>
-                            <span className="border-l border-gray-200 pl-2">
-                                {data.color?.name}
-                            </span>
+                            
                         </div>
 
                         {/* Input conectado a Zustand para las exclusiones */}
@@ -72,7 +70,7 @@ const CartItem = ({ data }: CartItemProps) => {
                 {/* Botón Eliminar */}
                 <div className="absolute top-0 right-0 z-10">
                     <IconButton
-                        className="border-gray-200"
+                        className="border-amber-200"
                         onClick={onRemove}
                         icon={<X size={15} />}
                     />

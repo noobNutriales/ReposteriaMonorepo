@@ -27,7 +27,7 @@ export default function RootLayout({
       className={font.className}
       suppressHydrationWarning
     >
-      <body >
+      <body className="bg-[#FAF7F2]" >
         <ModalProvider />
         <Toaster position="top-center" />
         <Navbar />

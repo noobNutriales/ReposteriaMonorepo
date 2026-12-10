@@ -23,7 +23,7 @@ export function NavMain({ className }: NavMainProps) {
     return (
         <nav
             className={cn(
-                "hidden md:flex items-center space-x-4 lg:space-x-6",
+                " mr-5   hidden md:flex items-center space-x-4 lg:space-x-6",
                 className
             )}
         >

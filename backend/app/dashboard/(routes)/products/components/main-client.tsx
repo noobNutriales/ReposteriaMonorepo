@@ -86,7 +86,7 @@ const ProductClient = ({ data: initialData }: ProductClientProps) => {
                     </Button>
 
                     <Button
-                        onClick={() => router.push(`/products/new`)}
+                        onClick={() => router.push(`/dashboard/products/new`)}
                         variant={"default"}
                     >
                         <Plus className="mr-2 h-4 w-4" />
