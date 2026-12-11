@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getMyOrders } from "@/actions/get-my-orders";
-import { LazyOrdersHistory } from "@/components/lazy-orders-history";
+import { LazyOrdersHistory, OrdersHistorySkeleton } from "@/components/lazy-orders-history";
+import { Container } from "@/components/ui/container";
 
 async function OrdersHistoryContent() {
     const ordersHistory = await getMyOrders();
@@ -9,19 +10,23 @@ async function OrdersHistoryContent() {
 
 export default function History() {
     return (
-        <Suspense
-            fallback={
-                <div className="w-full rounded-xl border bg-white p-6 space-y-4">
-                    <div className="h-6 w-48 animate-pulse rounded bg-gray-200" />
-                    <div className="h-4 w-72 animate-pulse rounded bg-gray-200" />
-                    <div className="space-y-3 pt-2">
-                        <div className="h-16 w-full animate-pulse rounded-lg bg-gray-200" />
-                        <div className="h-16 w-full animate-pulse rounded-lg bg-gray-200" />
+        <div className="bg-[#FAF7F2] min-h-screen text-[#2C2723] py-8 sm:py-10">
+            <Container>
+                <div className="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+                    <div className="mb-8">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8C7A6B]">
+                            Mi Cuenta
+                        </p>
+                        <h1 className="font-serif text-3xl sm:text-4xl text-[#241914] mt-1">
+                            Historial de Pedidos
+                        </h1>
                     </div>
+
+                    <Suspense fallback={<OrdersHistorySkeleton />}>
+                        <OrdersHistoryContent />
+                    </Suspense>
                 </div>
-            }
-        >
-            <OrdersHistoryContent />
-        </Suspense>
+            </Container>
+        </div>
     );
 }

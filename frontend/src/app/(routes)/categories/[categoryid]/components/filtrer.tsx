@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Size } from "@/types";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -9,7 +9,7 @@ import qs from "query-string";
 interface FilterProps {
     valuekey: string;
     name: string;
-    data: (Size)[];
+    data: Size[];
 }
 
 const Filter = ({
@@ -29,12 +29,10 @@ const Filter = ({
             [valuekey]: id
         };
 
-        // Si el filtro ya está seleccionado, lo eliminamos
         if (current[valuekey] === id) {
             delete query[valuekey];
         }
 
-        // Construimos la URL usando solo el pathname (sin query params previos)
         const url = qs.stringifyUrl({
             url: window.location.pathname,
             query,
@@ -44,24 +42,28 @@ const Filter = ({
     };
 
     return (
-        <div className="mb-8 ml-4 mr-4">
-            <h3 className="text-lg font-semibold">
+        <div className="mb-6 px-4 lg:px-0">
+            <h3 className="font-serif text-lg font-semibold text-[#241914] pb-2.5 border-b border-[#E8E0D5]">
                 {name}
             </h3>
-            <div className="flex flex-wrap gap-2 mt-2">
-                {data.map((filter) => (
-                    <div key={filter.id} className="flex items-center">
+            <div className="flex flex-wrap gap-2 mt-3.5">
+                {data.map((filter) => {
+                    const isSelected = selectedValue === filter.id;
+                    return (
                         <Button
+                            key={filter.id}
                             onClick={() => onClick(filter.id)}
                             className={cn(
-                                'rounded-md border border-gray-300 text-gray-800 bg-white p-2 text-sm',
-                                selectedValue === filter.id && 'bg-black text-white'
+                                "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                                isSelected
+                                    ? "bg-[#241914] text-[#FAF7F2] border-[#241914]"
+                                    : "bg-[#EFE7DA] text-[#2C2723] border-[#E8E0D5] hover:bg-[#E5DAC8] hover:border-[#C66E4E]/50"
                             )}
                         >
                             {filter.name}
                         </Button>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );

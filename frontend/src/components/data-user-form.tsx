@@ -47,11 +47,9 @@ const DataUserForm = ({ data }: DataFormProps) => {
         },
     });
 
-    // 2. Derivamos los municipios según el departamento seleccionado
     const currentDepto = data.find((d) => d.id === selectedDeptoId);
     const availableMunicipios = currentDepto?.municipios ?? [];
 
-    // 3. Manejador cuando cambia el departamento
     const handleDepartmentChange = (deptoId: string | null) => {
         setSelectedDeptoId(deptoId ?? "");
         form.setValue("municipioId", "", { shouldValidate: false });
@@ -68,7 +66,6 @@ const DataUserForm = ({ data }: DataFormProps) => {
             const res = await axios.post(`${baseUrl}/api/v1/addresses`, values, {
                 withCredentials: true,
             });
-
 
             const responseData = res.data;
 
@@ -92,38 +89,54 @@ const DataUserForm = ({ data }: DataFormProps) => {
         }
     };
 
+    const controlClass =
+        "bg-[#FAF7F2] border-[#E8E0D5] text-[#2C2723] placeholder:text-[#9A8A7C] focus-visible:border-[#C66E4E] focus-visible:ring-[#C66E4E]/30 rounded-xl";
+
     return (
-        <Card className="w-full max-w-md flex-auto ">
-            <CardHeader>
-                <CardTitle>Direcciones</CardTitle>
-                <CardDescription>Agregar Direcciones</CardDescription>
+        <Card className="w-full max-w-md flex-auto bg-[#FCFAF7] border-[#E8E0D5] rounded-3xl shadow-[0_2px_12px_rgba(44,39,35,0.04)]">
+            <CardHeader className="border-b border-[#EFEAE0] pb-4">
+                <CardTitle className="font-serif text-2xl text-[#241914]">
+                    Direcciones
+                </CardTitle>
+                <CardDescription className="text-[#6E6259]">
+                    Agrega un punto de entrega para tus pedidos
+                </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-5">
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 w-full">
                     <FieldGroup>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {/* Alias de la dirección */}
                             <Controller
                                 name="alias"
                                 control={form.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="address-alias">Alias (Ej. Casa, Oficina)</FieldLabel>
+                                        <FieldLabel
+                                            htmlFor="address-alias"
+                                            className="text-[#2C2723] text-xs font-semibold uppercase tracking-wider"
+                                        >
+                                            Alias (Ej. Casa, Oficina)
+                                        </FieldLabel>
                                         <Input
                                             {...field}
                                             id="address-alias"
                                             placeholder="Casa"
                                             disabled={isPending}
                                             aria-invalid={fieldState.invalid}
+                                            className={controlClass}
                                         />
                                         {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                                     </Field>
                                 )}
                             />
 
-                            {/* Selector 1: Departamento (Estado local) */}
                             <Field>
-                                <FieldLabel htmlFor="depto-select">Departamento</FieldLabel>
+                                <FieldLabel
+                                    htmlFor="depto-select"
+                                    className="text-[#2C2723] text-xs font-semibold uppercase tracking-wider"
+                                >
+                                    Departamento
+                                </FieldLabel>
                                 <Select
                                     disabled={isPending}
                                     value={selectedDeptoId}
@@ -131,15 +144,20 @@ const DataUserForm = ({ data }: DataFormProps) => {
                                 >
                                     <SelectTrigger
                                         id="depto-select"
-                                        aria-invalid={Boolean(form.formState.errors.municipioId && !selectedDeptoId)}
+                                        aria-invalid={Boolean(
+                                            form.formState.errors.municipioId && !selectedDeptoId
+                                        )}
+                                        className={controlClass}
                                     >
                                         <SelectValue placeholder="Selecciona un departamento">
                                             {currentDepto?.name}
                                         </SelectValue>
                                     </SelectTrigger>
-                                    <SelectContent>
+                                    <SelectContent className="bg-[#FCFAF7] border-[#E8E0D5] text-[#2C2723]">
                                         <SelectGroup>
-                                            <SelectLabel>Departamentos</SelectLabel>
+                                            <SelectLabel className="text-[#8C7A6B]">
+                                                Departamentos
+                                            </SelectLabel>
                                             {data.map((depto) => (
                                                 <SelectItem key={depto.id} value={depto.id}>
                                                     {depto.name}
@@ -150,27 +168,46 @@ const DataUserForm = ({ data }: DataFormProps) => {
                                 </Select>
                             </Field>
 
-                            {/* Selector 2: Municipio (Dependiente del Departamento) */}
                             <Controller
                                 name="municipioId"
                                 control={form.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="municipio-select">Municipio</FieldLabel>
+                                        <FieldLabel
+                                            htmlFor="municipio-select"
+                                            className="text-[#2C2723] text-xs font-semibold uppercase tracking-wider"
+                                        >
+                                            Municipio
+                                        </FieldLabel>
                                         <Select
-                                            // Se deshabilita hasta que elijan un departamento
                                             disabled={isPending || !selectedDeptoId}
                                             value={field.value}
                                             onValueChange={field.onChange}
                                         >
-                                            <SelectTrigger id="municipio-select" aria-invalid={fieldState.invalid}>
-                                                <SelectValue placeholder={selectedDeptoId ? "Selecciona un municipio" : "Primero elige un departamento"}>
-                                                    {availableMunicipios.find((m) => m.id === field.value)?.name}
+                                            <SelectTrigger
+                                                id="municipio-select"
+                                                aria-invalid={fieldState.invalid}
+                                                className={controlClass}
+                                            >
+                                                <SelectValue
+                                                    placeholder={
+                                                        selectedDeptoId
+                                                            ? "Selecciona un municipio"
+                                                            : "Primero elige un departamento"
+                                                    }
+                                                >
+                                                    {
+                                                        availableMunicipios.find(
+                                                            (m) => m.id === field.value
+                                                        )?.name
+                                                    }
                                                 </SelectValue>
                                             </SelectTrigger>
-                                            <SelectContent>
+                                            <SelectContent className="bg-[#FCFAF7] border-[#E8E0D5] text-[#2C2723]">
                                                 <SelectGroup>
-                                                    <SelectLabel>Municipios</SelectLabel>
+                                                    <SelectLabel className="text-[#8C7A6B]">
+                                                        Municipios
+                                                    </SelectLabel>
                                                     {availableMunicipios.map((muni) => (
                                                         <SelectItem key={muni.id} value={muni.id}>
                                                             {muni.name}
@@ -184,32 +221,42 @@ const DataUserForm = ({ data }: DataFormProps) => {
                                 )}
                             />
 
-                            {/* Dirección exacta (calle, zona, número de casa) */}
                             <Controller
                                 name="street"
                                 control={form.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="address-street">Dirección exacta</FieldLabel>
+                                        <FieldLabel
+                                            htmlFor="address-street"
+                                            className="text-[#2C2723] text-xs font-semibold uppercase tracking-wider"
+                                        >
+                                            Dirección exacta
+                                        </FieldLabel>
                                         <Input
                                             {...field}
                                             id="address-street"
                                             placeholder="12 Calle 4-55 Zona 10"
                                             disabled={isPending}
                                             aria-invalid={fieldState.invalid}
+                                            className={controlClass}
                                         />
                                         {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                                     </Field>
                                 )}
                             />
 
-                            {/* Indicaciones / Referencias adicionales */}
                             <Controller
                                 name="details"
                                 control={form.control}
                                 render={({ field, fieldState }) => (
-                                    <Field data-invalid={fieldState.invalid} className="md:col-span-2">
-                                        <FieldLabel htmlFor="address-details">
+                                    <Field
+                                        data-invalid={fieldState.invalid}
+                                        className="md:col-span-2"
+                                    >
+                                        <FieldLabel
+                                            htmlFor="address-details"
+                                            className="text-[#2C2723] text-xs font-semibold uppercase tracking-wider"
+                                        >
                                             Referencias adicionales (Opcional)
                                         </FieldLabel>
                                         <Input
@@ -218,6 +265,7 @@ const DataUserForm = ({ data }: DataFormProps) => {
                                             placeholder="Portón negro frente al parque, tocar timbre 2"
                                             disabled={isPending}
                                             aria-invalid={fieldState.invalid}
+                                            className={controlClass}
                                         />
                                         {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                                     </Field>
@@ -225,21 +273,21 @@ const DataUserForm = ({ data }: DataFormProps) => {
                             />
                         </div>
 
-                        {/* Checkbox para dirección predeterminada */}
                         <Controller
                             name="isDefault"
                             control={form.control}
                             render={({ field }) => (
-                                <div className="flex items-center space-x-2 pt-2">
+                                <div className="flex items-center space-x-2.5 pt-2">
                                     <Checkbox
                                         id="is-default"
                                         checked={field.value}
                                         onCheckedChange={field.onChange}
                                         disabled={isPending}
+                                        className="border-[#C66E4E]/60 data-[state=checked]:bg-[#C66E4E] data-[state=checked]:border-[#C66E4E]"
                                     />
                                     <label
                                         htmlFor="is-default"
-                                        className="text-sm font-medium leading-none cursor-pointer"
+                                        className="text-sm font-medium leading-none text-[#2C2723] cursor-pointer"
                                     >
                                         Establecer como dirección predeterminada
                                     </label>
@@ -250,7 +298,12 @@ const DataUserForm = ({ data }: DataFormProps) => {
 
                     {serverError && <Formerrors message={serverError} />}
                     {successMessage && <FormSuccess message={successMessage} />}
-                    <Button type="submit" disabled={isPending}>
+
+                    <Button
+                        type="submit"
+                        disabled={isPending}
+                        className="w-full rounded-full bg-[#241914] hover:bg-[#C66E4E] text-[#FAF7F2] font-medium transition-colors cursor-pointer"
+                    >
                         {isPending ? "Guardando..." : "Guardar dirección"}
                     </Button>
                 </form>

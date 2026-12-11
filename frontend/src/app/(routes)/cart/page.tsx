@@ -1,3 +1,5 @@
+// src/app/(routes)/cart/page.tsx
+
 import { Suspense } from "react";
 import { getMyaddresses } from "@/actions/get-my-addresses";
 import { UserAddress } from "@/types";

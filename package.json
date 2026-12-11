@@ -3,5 +3,9 @@
     "private": true,
     "scripts": {
         "dev": "npx --yes concurrently -n API,WEB -c cyan,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev -- -p 3001\""
+    },
+    "dependencies": {
+        "embla-carousel-autoplay": "^8.6.0",
+        "embla-carousel-react": "^8.6.0"
     }
 }

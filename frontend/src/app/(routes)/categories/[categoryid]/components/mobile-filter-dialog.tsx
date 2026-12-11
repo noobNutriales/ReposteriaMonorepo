@@ -18,26 +18,30 @@ const MobileFilterDialog = ({
     sizes,
 }: MobileFilterDialogProps) => {
     return (
-        <Dialog as="div" className="relative z-40 lg:hidden" open={open} onClose={onClose}>
-            {/* Pantalla negra detrás del diálogo */}
-            <div className="fixed inset-0 bg-black/30" />
+        <Dialog as="div" className="relative z-50 lg:hidden" open={open} onClose={onClose}>
+            {/* Fondo translúcido cálido */}
+            <div className="fixed inset-0 bg-[#241914]/35 backdrop-blur-[1px]" />
 
             {/* Contenedor del diálogo */}
-            <div className="fixed inset-0 z-40 flex">
-                {/* Panel que se desliza */}
-                <DialogPanel className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-white pb-12 shadow-xl rounded-l-2xl border-l border-neutral-200">
-                    {/* Botón de cerrar */}
-                    <div className="flex items-center justify-end px-4 mt-5">
+            <div className="fixed inset-0 z-50 flex">
+                {/* Panel deslizante */}
+                <DialogPanel className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-[#FAF7F2] pb-12 shadow-xl rounded-l-3xl border-l border-[#E8E0D5]">
+                    {/* Encabezado del panel */}
+                    <div className="flex items-center justify-between px-4 py-4 border-b border-[#E8E0D5] bg-[#FCFAF7] mb-4">
+                        <span className="font-serif text-base font-semibold text-[#241914]">
+                            Filtrar productos
+                        </span>
                         <IconButton
-                            icon={<X size={17} />}
+                            icon={<X size={16} className="text-[#2C2723]" />}
                             onClick={onClose}
-                            className="border-gray-200"
+                            className="border-[#E8E0D5] bg-[#FAF7F2] hover:bg-[#EFE7DA]"
                         />
                     </div>
+
                     {/* Filtros */}
                     <Filter
                         valuekey="sizeid"
-                        name="Sizes"
+                        name="Tamaños"
                         data={sizes}
                     />
                 </DialogPanel>

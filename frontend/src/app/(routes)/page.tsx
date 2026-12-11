@@ -3,11 +3,10 @@ import { Container } from "@/components/ui/container";
 import NoResult from "@/components/no-result";
 import ProductCard from "@/components/ui/product-card";
 import getLandingData from "@/actions/get-landing-data";
-import CategoryCard from "@/components/ui/card-categories";
-import Heading from "@/components/heading";
 import { Separator } from "@/components/ui/separator";
 import {ArrowRight, Sparkles} from "lucide-react"
 import Image from 'next/image'
+import Link from "next/link";
 
 export default async function Sections() {
     const { sections, products, categories } = await getLandingData({
@@ -16,15 +15,8 @@ export default async function Sections() {
 
     return (
         <div className="flex flex-col w-full">
-            {sections.map((section: any) => (
-                <SectionWrapper
-                    key={section.key}
-                    title={section.title}
-                    subtitle={section.subtitle}
-                >
-                    <Container>
-
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center p-10">
+            <Container>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center p-10">
                 
                 {/* <!-- Left Editorial Copy --> */}
                 <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
@@ -42,7 +34,7 @@ export default async function Sections() {
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#menu" className="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-900 hover:bg-amber-600/40 text-lime-50 font-medium text-sm tracking-wide transition-all duration-300 shadow-soft flex items-center justify-center gap-2 group">
+                        <a href="/#productos" className="w-full sm:w-auto px-8 py-4 rounded-full bg-amber-900 hover:bg-amber-600/40 text-lime-50 font-medium text-sm tracking-wide transition-all duration-300 shadow-soft flex items-center justify-center gap-2 group">
                             <span>Explorar Menú</span>
                             <ArrowRight className="h-4 w-4"/>
                         </a>
@@ -94,66 +86,37 @@ export default async function Sections() {
                     </div>
                     </div>
                     </div>
-
-           
                     </div> 
-                        <div className="grid grid-cols-12 w-full gap-2 sm:gap-4 items-stretch">
 
-                            {/* Izquierda: Productos */}
-                            <div className="col-span-8 w-full pr-1 sm:pr-2">
-                                <div className="bg-[#FAF7F2] pb-8">
-                                    <h2 className="text-base sm:text-xl font-bold mb-3 sm:mb-4">
-                                        Productos
-                                    </h2>
-                                    {products.length === 0 ? (
-                                        <NoResult />
-                                    ) : (
-                                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
-                                            {products.map((item) => (
-                                                <ProductCard key={item.id} data={item} />
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
+                   <section id="productos" className="w-full scroll-mt-32">
+  <Separator orientation="horizontal" className="w-full" />
+  <div className="w-full pr-1 sm:pr-2 pt-10">
+    <div className="bg-[#F8F4EC]/70 pb-8">
+      <div className="text-center max-w-2xl mx-auto mb-12">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+          Vitrina del Día
+        </span>
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-900 mt-2">
+          Nuestras Creaciones de Autor
+        </h2>
+        <p className="text-amber-800/75 mt-4 text-sm sm:text-base">
+          Seleccionamos mantequilla DOP de Normandía, vainilla de Madagascar y chocolate de origen único para cada pieza.
+        </p>
+      </div>
 
-                            {/* Separador central solo en escritorio */}
-                            <div className="hidden lg:flex lg:col-span-1 justify-center">
-                                <Separator orientation="vertical" className="h-full" />
-                            </div>
-
-                            {/* Derecha (Lateral): Categorías */}
-                            <div className="col-span-4 lg:col-span-3 w-full border-l lg:border-l-0 pl-2 sm:pl-3 lg:pl-0">
-                                <div className="mb-3 sm:mb-4">
-                                    <h3 className="text-base sm:text-xl font-bold lg:hidden">
-                                        Categorías
-                                    </h3>
-                                    <div className="hidden lg:block">
-                                        <Heading
-                                            className="static"
-                                            Title="Categorías Destacadas"
-                                            Text="Destacado"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="bg-[#FAF7F2] pb-8">
-                                    {categories.length === 0 ? (
-                                        <NoResult />
-                                    ) : (
-                                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                                            {categories.map((item) => (
-                                                <CategoryCard key={item.id} data={item} />
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-
-                        </div>
-                    </Container>
-                </SectionWrapper>
-            ))}
+      {products.length === 0 ? (
+        <NoResult />
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
+          {products.map((item) => (
+            <ProductCard key={item.id} data={item} />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+            </Container>
         </div>
     );
 }

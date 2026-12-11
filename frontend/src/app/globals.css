@@ -138,3 +138,5 @@
     /* Firefox */
   }
 }
+
+html { scroll-behavior: smooth; }

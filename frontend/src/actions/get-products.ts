@@ -27,10 +27,10 @@ const getProducts = async (query: Query): Promise<Product[]> => {
 
     try {
         const response = await fetch(url, {
-            next: {
-                tags,
-                revalidate: 3600,
-            },
+            // next: {
+            //     tags,
+            //     revalidate: 3600,
+            // },
         });
 
         if (!response.ok) return [];

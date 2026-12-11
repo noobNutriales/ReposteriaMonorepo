@@ -20,10 +20,10 @@ const getSections = async (query: Query = {}): Promise<Sections[]> => {
 
     try {
         const response = await fetch(url, {
-            next: {
-                tags: ["sections"],
-                revalidate: 3600,
-            },
+            // next: {
+            //     tags: ["sections"],
+            //     revalidate: 3600,
+            // },
         });
 
         if (!response.ok) return [];
